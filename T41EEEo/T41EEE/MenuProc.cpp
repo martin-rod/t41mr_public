@@ -691,18 +691,20 @@ void ProcessEqualizerChoices(int EQType, char *title) {
 
         columnIndex++;
 
-        // Redraw next in red before proceeding.
-        xOffset = xOrigin + (barWidth + 4) * columnIndex;
-        tft.setCursor(xOffset + tft.getFontWidth() * 1.5, yOrigin + high + tft.getFontHeight() * 2);
-        tft.setTextColor(RA8875_RED, RA8875_BLACK);
-        if (EQType == 0) {
-          tft.print(yLevel[columnIndex]);
-          tft.setCursor(xOrigin + (barWidth + 4) * columnIndex, yOrigin + high - tft.getFontHeight() * 2);
-          tft.print(rXeqFreq[columnIndex].c_str());
-        } else {
-          tft.print((yLevel[columnIndex] - 100) / 10);
-          tft.setCursor(xOrigin + (barWidth + 4) * columnIndex, yOrigin + high - tft.getFontHeight() * 2);
-          tft.print(tXeqFreq[columnIndex].c_str());
+        if (columnIndex < EQUALIZER_CELL_COUNT) {
+          // Redraw next in red before proceeding.
+          xOffset = xOrigin + (barWidth + 4) * columnIndex;
+          tft.setCursor(xOffset + tft.getFontWidth() * 1.5, yOrigin + high + tft.getFontHeight() * 2);
+          tft.setTextColor(RA8875_RED, RA8875_BLACK);
+          if (EQType == 0) {
+            tft.print(yLevel[columnIndex]);
+            tft.setCursor(xOrigin + (barWidth + 4) * columnIndex, yOrigin + high - tft.getFontHeight() * 2);
+            tft.print(rXeqFreq[columnIndex].c_str());
+          } else {
+            tft.print((yLevel[columnIndex] - 100) / 10);
+            tft.setCursor(xOrigin + (barWidth + 4) * columnIndex, yOrigin + high - tft.getFontHeight() * 2);
+            tft.print(tXeqFreq[columnIndex].c_str());
+          }
         }
 
         break;  // Leave inner loop.
